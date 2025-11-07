@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PandaSushi Караганда</title>
+<meta name="description" content="Эксклюзивные суши в стиле нуар. Караганда. Доставка и самовывоз.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐼</text></svg>">
+
+<style>
+:root {
+  --bg: #0a0a0a;
+  --fg: #f5f5f5;
+  --accent: #25D366;
+  --accent-dark: #128C7E;
+  --card: #1a1a1a;
+  --border: #444;
+  --neon: #0ff;
+  --glow: rgba(0, 255, 255, 0.2);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(circle at top, #0a0a0a 0%, #000 100%);
+  color: var(--fg);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+.container { max-width: 800px; width: 100%; }
+
+/* Logo & Title */
+.logo {
+  width: 120px; height: 120px; margin: 30px auto;
+  background: black;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 30px var(--neon);
+}
+.logo svg { width: 90%; height: 90%; }
+
+h1 { 
+  font-size: 28px; font-weight: 800; margin: 10px 0;
+  background: linear-gradient(90deg, #fff, #aaa); 
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 10px var(--glow);
+}
+.subtitle { 
+  font-size: 18px; opacity: 0.9; margin: 8px 0 24px;
+  max-width: 90%;
+}
+
+/* CTA Buttons */
+.btn-group {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  margin: 20px 0;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: white; text-decoration: none; border: none;
+  border-radius: 50px; font-weight: bold; font-size: 17px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  animation: pulse 3s infinite;
+}
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
+}
+
+/* Info */
+.info {
+  margin: 15px 0;
+  font-size: 16px;
+}
+.hours {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #aaa;
+}
+.hours.active { color: #ffcc00; }
+
+/* Address & Map */
+.address {
+  margin: 25px 0 10px;
+  font-size: 16px;
+  color: #ddd;
+}
+.map {
+  width: 100%; height: 300px; border-radius: 12px;
+  border: none; margin: 10px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Admin */
+.admin-trigger {
+  position: fixed; bottom: 15px; right: 15px;
+  width: 42px; height: 42px;
+  background: rgba(37, 211, 102, 0.15);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-weight: bold; font-size: 16px;
+  cursor: pointer;
+}
+.admin-trigger:hover { transform: scale(1.1); }
+
+.admin-panel {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--card); border-top: 1px solid var(--border);
+  padding: 20px; max-height: 55vh; overflow-y: auto;
+  display: none; z-index: 1000;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.stats { text-align: center; margin-bottom: 15px; color: #aaa; font-size: 14px; }
+.stats strong { color: var(--accent); }
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: rgba(255,255,255,0.05); font-weight: 600; }
+.actions button {
+  padding: 5px 12px; margin-right: 6px;
+  background: #333; border: none; border-radius: 6px;
+  color: white; cursor: pointer;
+  font-size: 13px;
+}
+.actions button:hover { background: #444; }
+.actions button.confirmed {
+  background: var(--accent-dark); cursor: default;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .logo { width: 80px; height: 80px; }
+  h1 { font-size: 24px; }
+  .btn { padding: 12px 24px; font-size: 16px; }
+  .map { height: 200px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo" role="img" aria-label="Логотип PandaSushi">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="30" fill="#fff"/>
+      <circle cx="20" cy="28" r="5" fill="#000"/>
+      <circle cx="44" cy="28" r="5" fill="#000"/>
+      <path d="M22 42c4 4 16 4 18 0" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1>PandaSushi Караганда</h1>
+  <p class="subtitle">Эксклюзивные суши в тёмном стиле. Свежесть. Вкус. Элегантность.</p>
+
+  <div class="btn-group">
+    <a id="whatsappBtn" class="btn" href="#" target="_blank" rel="noopener">
+      WhatsApp & Заказ
+    </a>
+  </div>
+
+  <div class="info">
+    <p class="hours" id="hours">🕘 Работаем ежедневно с 10:00 до 00:00 (Караганда)</p>
+  </div>
+
+  <div class="address">
+    📍 г. Караганда, ул. Строителей 28/5, блок А
+  </div>
+
+  <iframe class="map" src="https://yandex.com/map-widget/v1/?um=constructor%3A7b5e5aee6c29f2f1f6f8d6b7dfed4a50bb7f3f57a6ed1b8f1a1f8c8a9c0d7fbb&amp;source=constructor" allowfullscreen></iframe>
+
+  <div class="admin-trigger" onclick="toggleAdmin()">A</div>
+
+  <div class="admin-panel" id="adminPanel">
+    <div class="stats">Сегодня подтверждено: <strong id="todayCount">0</strong> заказов</div>
+    <div id="loginForm">
+      <input type="password" id="adminPassword" placeholder="Пароль">
+      <button onclick="loginAdmin()">Войти</button>
+    </div>
+    <div id="adminContent" style="display:none;">
+      <table>
+        <thead><tr><th>Order ID</th><th>Время</th><th>Статус</th><th>Действие</th></tr></thead>
+        <tbody id="ordersTableBody"></tbody>
+      </table>
+      <button onclick="exportCSV()" style="margin-top:10px;">Экспорт CSV</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = '+77085110909';
+const ADMIN_PASSWORD = 'bekbot';
+let orders = JSON.parse(localStorage.getItem('panda_orders') || '[]');
+
+const cutoff = Date.now() - 30*24*60*60*1000;
+orders = orders.filter(o => new Date(o.isoTime) > cutoff);
+localStorage.setItem('panda_orders', JSON.stringify(orders));
+
+document.getElementById('whatsappBtn').addEventListener('click', function(e){
+  e.preventDefault();
+  const orderID = 'ORD-' + Math.random().toString(36).substr(2,9).toUpperCase();
+  const now = new Date();
+  const timestamp = now.toLocaleString('ru-RU', { timeZone: 'Asia/Almaty' });
+  const isoTime = now.toISOString();
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать суши 🍣\nOrder ID: ${orderID}\nВремя: ${timestamp}`)}`;
+  this.href = url;
+  orders.push({id: orderID, time: timestamp, isoTime, confirmed:false});
+  localStorage.setItem('panda_orders', JSON.stringify(orders));
+});
+
+function toggleAdmin(){
+  const p=document.getElementById('adminPanel');
+  p.style.display=p.style.display==='block'?'none':'block';
+}
+
+function loginAdmin(){
+  const pw=document.getElementById('adminPassword').value;
+  if(pw===ADMIN_PASSWORD){
+    document.getElementById('loginForm').style.display='none';
+    document.getElementById('adminContent').style.display='block';
+    renderOrders();
+  }else alert('Неверный пароль');
+}
+
+function renderOrders(){
+  const today=new Date().toDateString();
+  let confirmedToday=0;
+  const tbody=document.getElementById('ordersTableBody');
+  tbody.innerHTML='';
+  orders.forEach((o,i)=>{
+    if(new Date(o.isoTime).toDateString()===today && o.confirmed) confirmedToday++;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${o.id}</td><td>${o.time}</td><td>${o.confirmed?'✅ Подтверждён':'⏳ Новый'}</td><td class="actions">${o.confirmed?'<button class="confirmed">✓</button>':`<button onclick="confirmOrder(${i})">Подтвердить</button>`}</td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('todayCount').textContent=confirmedToday;
+}
+
+function confirmOrder(index){
+  if(orders[index]){
+    orders[index].confirmed=true;
+    localStorage.setItem('panda_orders', JSON.stringify(orders));
+    renderOrders();
+  }
+}
+
+function exportCSV(){
+  let csv='Order ID,Время,Подтверждён\n';
+  orders.forEach(o=>{csv+=`${o.id},${o.time},${o.confirmed?'Да':'Нет'}\n`;});
+  const blob=new Blob([csv],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`orders-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&e.key==='A') toggleAdmin();});
+</script>
+</body>
+</html>
